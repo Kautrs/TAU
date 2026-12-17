@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🟪 RUMPGESTKERLAGT // RELOJ POLIEDRO P-360 (0–11)</title>
+<title>🟪 RUMPGESTKERLAGT // RELOJ CARTESIANO 24H (0–23 · P-360)</title>
 <style>
   :root { --bg: #0b0a10; --panel: #14121d; --violet: #8b5cf6; --gold: #fbbf24; --cyan: #38bdf8; --text: #e2e8f0; }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Courier New', monospace; }
   body { background: var(--bg); color: var(--text); display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 16px; }
   .header { text-align: center; margin-bottom: 12px; }
-  .header h1 { font-size: 1.05rem; color: var(--violet); letter-spacing: 2px; }
+  .header h1 { font-size: 1.02rem; color: var(--violet); letter-spacing: 2px; }
   .header p { font-size: 0.72rem; color: #94a3b8; }
   canvas { background: transparent; max-width: 100%; filter: drop-shadow(0 0 24px rgba(139, 92, 246, 0.18)); }
   .telemetry { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; width: 100%; max-width: 440px; }
   .card { background: var(--panel); border: 1px solid #2e294e; padding: 8px; border-radius: 4px; text-align: center; }
   .card span { display: block; font-size: 0.62rem; color: #94a3b8; text-transform: uppercase; }
-  .card strong { font-size: 0.98rem; color: var(--gold); }
+  .card strong { font-size: 0.95rem; color: var(--gold); }
   .controls { display: flex; gap: 8px; margin-top: 12px; }
   button { background: var(--panel); color: var(--text); border: 1px solid var(--violet); padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 0.75rem; }
   button.active, button:hover { background: var(--violet); color: #fff; }
@@ -23,19 +23,19 @@
 </head>
 <body>
   <div class="header">
-    <h1>🟪 RELOJ POLIEDRO P-360 · BASE-12 (0–11)</h1>
-    <p>360 CARAS PLANAS REALES · τ₃₆₀ = 6.2831 · CERO CÍRCULOS</p>
+    <h1>🟪 RELOJ CARTESIANO 24H (0–23) · P-360</h1>
+    <p>1 DÍA = 1 VUELTA (360°) = 1 τ · SIN AM/PM · 15° POR HORA</p>
   </div>
   <canvas id="clock" width="420" height="420"></canvas>
   <div class="telemetry">
-    <div class="card"><span>Vértice P-360</span><strong id="degVal">0 / 360°</strong></div>
-    <div class="card"><span>Fracción Tau (τ)</span><strong id="tauVal">0.0000 τ</strong></div>
-    <div class="card"><span>Hora Modular</span><strong id="timeVal">00:00:00</strong></div>
+    <div class="card"><span>Rotación Tierra</span><strong id="degVal">0° (0.00°)</strong></div>
+    <div class="card"><span>Día en Tau (τ)</span><strong id="tauVal">0.0000 τ</strong></div>
+    <div class="card"><span>Hora 24H (0–23)</span><strong id="timeVal">00:00:00</strong></div>
   </div>
   <div class="controls">
     <button id="btnReal" class="active" onclick="setSpeed(1)">1× Real</button>
     <button id="btnFast" onclick="setSpeed(60)">60× Seg=Min</button>
-    <button id="btnUltra" onclick="setSpeed(600)">600× Rápido</button>
+    <button id="btnUltra" onclick="setSpeed(1200)">1200× Día Rápido</button>
   </div>
 <script>
 const canvas = document.getElementById('clock'), ctx = canvas.getContext('2d');
@@ -46,7 +46,7 @@ function setSpeed(s) {
   document.querySelectorAll('button').forEach(b => b.classList.remove('active'));
   if (s === 1) { simSec = null; document.getElementById('btnReal').classList.add('active'); }
   if (s === 60) document.getElementById('btnFast').classList.add('active');
-  if (s === 600) document.getElementById('btnUltra').classList.add('active');
+  if (s === 1200) document.getElementById('btnUltra').classList.add('active');
 }
 function getDaySeconds(now) {
   return now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds() + now.getMilliseconds() / 1000;
@@ -74,51 +74,54 @@ function drawClock(ts) {
   if (speed === 1) { simSec = getDaySeconds(new Date()); }
   else { if (simSec === null) simSec = getDaySeconds(new Date()); simSec = (simSec + dt * speed) % 86400; }
 
-  const fracHalfDay = (simSec % 43200) / 43200, fracHour = (simSec % 3600) / 3600, fracMin = (simSec % 60) / 60;
+  const fracDay = simSec / 86400, fracHour = (simSec % 3600) / 3600, fracMin = (simSec % 60) / 60;
   ctx.clearRect(0, 0, 420, 420);
 
-  // Carcasa exterior sólida de 360 caras (cero círculos)
+  // Carcasa poliedro P-360 (cero círculos) y línea de horizonte día/noche (0° - 180°)
   drawPoly360(R, '#14121d', '#8b5cf6', 2);
-  drawPoly360(R - 18, null, '#2e294e', 1);
+  ctx.beginPath(); ctx.moveTo(cx - R + 18, cy); ctx.lineTo(cx + R - 18, cy);
+  ctx.strokeStyle = 'rgba(139, 92, 246, 0.25)'; ctx.lineWidth = 1; ctx.stroke();
 
-  // 360 marcas individuales: una por cada cara del poliedro P-360
+  // 360 marcas individuales: cada 15° = 1 hora, cada 6° = 1 minuto/segundo
   for (let i = 0; i < 360; i++) {
     const a = -(i / 360) * TAU_360;
-    const isHour = i % 30 === 0, isMin = i % 6 === 0;
-    const r1 = isHour ? R - 18 : (isMin ? R - 10 : R - 4);
+    const isHour = i % 15 === 0, isQuad = i % 90 === 0;
+    const r1 = isQuad ? R - 18 : (isHour ? R - 12 : R - 4);
     ctx.beginPath();
     ctx.moveTo(cx + r1 * Math.cos(a), cy + r1 * Math.sin(a));
     ctx.lineTo(cx + R * Math.cos(a), cy + R * Math.sin(a));
-    ctx.strokeStyle = isHour ? '#fbbf24' : (isMin ? '#94a3b8' : '#334155');
-    ctx.lineWidth = isHour ? 2.2 : (isMin ? 1.2 : 0.6); ctx.stroke();
+    ctx.strokeStyle = isQuad ? '#fbbf24' : (isHour ? '#94a3b8' : '#334155');
+    ctx.lineWidth = isQuad ? 2.4 : (isHour ? 1.4 : 0.6); ctx.stroke();
   }
 
-  // Números modulares 0 al 11 en sentido antihorario (0 en vértice 0°/360°)
+  // Números del 0 al 23 en sentido antihorario (0 en 0°/360°, 12 en 180°)
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  for (let n = 0; n < 12; n++) {
-    const a = -(n / 12) * TAU_360;
-    ctx.fillStyle = n % 3 === 0 ? '#fbbf24' : '#e2e8f0';
-    ctx.font = n % 3 === 0 ? 'bold 15px Courier New' : '13px Courier New';
-    ctx.fillText(String(n), cx + (R - 32) * Math.cos(a), cy + (R - 32) * Math.sin(a));
+  for (let h = 0; h < 24; h++) {
+    const a = -(h / 24) * TAU_360;
+    const isQuad = h % 6 === 0;
+    ctx.fillStyle = isQuad ? '#fbbf24' : '#cbd5e1';
+    ctx.font = isQuad ? 'bold 14px Courier New' : '11px Courier New';
+    ctx.fillText(String(h), cx + (R - 29) * Math.cos(a), cy + (R - 29) * Math.sin(a));
   }
 
-  // Tres manecillas antihorarias y eje central P-360
-  drawHand(fracHalfDay, R * 0.48, 4.2, '#fbbf24');
+  // Tres manecillas antihorarias: Día 0-23 (dorada), Minutero (cian), Segundero (violeta)
+  drawHand(fracDay, R * 0.48, 4.2, '#fbbf24');
   drawHand(fracHour, R * 0.72, 2.5, '#38bdf8');
   drawHand(fracMin, R * 0.86, 1.3, '#c084fc');
   drawPoly360(5, '#8b5cf6', null, 0);
 
-  // Telemetría digital en vivo
-  const deg = fracHalfDay * 360;
+  // Telemetría digital 24H en vivo
+  const deg = fracDay * 360;
   document.getElementById('degVal').textContent = `${Math.floor(deg)}° (${deg.toFixed(2)}°)`;
-  document.getElementById('tauVal').textContent = fracHalfDay.toFixed(4) + ' τ';
-  const hh = String(Math.floor((simSec % 43200) / 3600)).padStart(2, '0');
+  document.getElementById('tauVal').textContent = fracDay.toFixed(4) + ' τ';
+  const hh = String(Math.floor(simSec / 3600)).padStart(2, '0');
   const mm = String(Math.floor((simSec % 3600) / 60)).padStart(2, '0');
   const ss = String(Math.floor(simSec % 60)).padStart(2, '0');
-  document.getElementById('timeVal').textContent = `${hh}:${mm}:${ss} ${simSec < 43200 ? 'AM' : 'PM'}`;
+  document.getElementById('timeVal').textContent = `${hh}:${mm}:${ss}`;
   requestAnimationFrame(drawClock);
 }
 requestAnimationFrame(drawClock);
 </script>
 </body>
 </html>
+
