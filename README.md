@@ -1,15 +1,15 @@
-# 🟪 RUMPGESTKERLAGT // GEOMETRÍA DISCRETA P-360, CONSTANTE τ₃₆₀ Y RELOJ CARTESIANO (`TAU`)
+# 🟪 RUMPGESTKERLAGT // GEOMETRÍA DISCRETA P-360, CONSTANTE τ₃₆₀ Y RELOJ CARTESIANO 24H (`TAU`)
 
 > **PROTOCOLO DE CANON ABIERTO (CC0 — DOMINIO PÚBLICO):**  
-> *Base histórica fija de Rumptkgest (1890–1929); libre expansión a partir de 1930. Estándar metrológico, reloj trigonométrico modular y guía pedagógica liberados bajo Dominio Público (CC0 1.0).*
+> *Base histórica fija de Rumptkgest (1890–1929); libre expansión a partir de 1930. Estándar metrológico, reloj trigonométrico de una sola vuelta y guía pedagógica liberados bajo Dominio Público (CC0 1.0).*
 
-## 🧭 Propósito Ideológico y Técnico (Contra el Círculo Infinito y la Paradoja del 12)
-**«En la física real no existen círculos continuos de infinitos decimales ni relojes que salten ilógicamente del 11 al 12 para caer al 1.»**  
+## 🧭 Propósito Ideológico y Técnico (Contra el Círculo Infinito y el Parche AM/PM)
+**«En la física real no existen círculos continuos de infinitos decimales ni días partidos en dos mitades artificiales con el 12 saltando al 1.»**  
 Dentro de la doctrina de **Ingeniería de Cero Error** de **Rumptkgest / Kvant-Verk**, este repositorio unifica la teoría metrológica y su demostración práctica en tiempo real:
 
 1. **Poliedro Discreto de 360 Caras (`τ₃₆₀ = 6.2831`):** Renuncia al círculo abstracto e infinito (cuya precisión es indiscernible del límite experimental de `11 ppm` de la constante gravitacional $G$) y decreta como estándar único un polígono/prisma regular de **360 vértices medibles** (`12.7 ppm`), eliminando para siempre los micro-desfases de redondeo en fábricas y código.
 2. **Sentido Cartesiano Real (Antihorario):** Alinea las manecillas con el plano trigonométrico estándar: arranca en **`0° / 360°`** sobre el eje `+X` (derecha) y avanza en sentido antihorario hacia **`90°`** (`+Y` arriba), **`180°`** (`-X` izquierda) y **`270°`** (`-Y` abajo).
-3. **Esfera Modular Base-12 (`0` a `11`):** Elimina el número `12` de la esfera horaria para que cada ciclo de media jornada vaya de **`00:00:00`** (`0°`) a **`11:59:59`** (`359.99°`), donde cada hora equivale exactamente a `30°` (`1/12 τ`) y cada minuto de manecilla horaria a `0.5°`.
+3. **Esfera Solar Única (`0` a `23`, 1 Día = 1 Vuelta = `1 τ`):** Elimina el parche de AM/PM y el salto del 12 al 1. Cada ciclo diario completo va de **`00:00:00`** (`0°`) a **`23:59:59`** (`359.99°`), donde cada hora equivale exactamente a **`15°` de rotación terrestre** (`1/24 τ`) y cada minuto de manecilla horaria a **`0.25°`**.
 
 * **Aplicación Interactiva en Vivo:** `https://github.io`
 * **Ensayo Técnico Asociado (Substack):** *El círculo perfecto no existe (y renunciar a él simplificaría toda la ingeniería)* (`https://substack.com`)
@@ -18,11 +18,11 @@ Dentro de la doctrina de **Ingeniería de Cero Error** de **Rumptkgest / Kvant-V
 
 ---
 
-## ✨ Características del Reloj Cartesiano (`index.html`)
+## ✨ Características del Reloj Cartesiano 24H (`index.html`)
 
-* **Motor Ligero de ~4.6 KB:** Un único archivo `index.html` en HTML5 Canvas y JavaScript puro sin dependencias externas.
-* **Telemetría Simultánea:** Muestra en tiempo real el ángulo exacto del ciclo (`0.00° – 360.00°`), la fracción de vuelta completa en **Tau (`0.0000 τ – 1.0000 τ`)** y la hora modular (`00–11 AM/PM`).
-* **Acelerador Temporal:** Incluye modos `1× Real`, `60×` (`1 seg = 1 min`) y `600×` para verificar la sincronía geométrica de las tres manecillas.
+* **Motor Ligero de ~4.7 KB:** Un único archivo `index.html` en HTML5 Canvas y JavaScript puro sin librerías externas ni primitivas circulares (`arc()`).
+* **Telemetría Simultánea:** Muestra en tiempo real el ángulo exacto de rotación terrestre (`0° – 360°`), la fracción de vuelta completa en **Tau (`0.0000 τ – 1.0000 τ`)** y la hora continua (`00:00:00 – 23:59:59`).
+* **Acelerador Temporal:** Incluye modos `1× Real`, `60×` (`1 seg = 1 min`) y `1200×` para verificar la sincronía geométrica de las tres manecillas.
 
 ---
 
@@ -46,5 +46,4 @@ Dentro de la doctrina de **Ingeniería de Cero Error** de **Rumptkgest / Kvant-V
 
 ## 📜 Licencia (CC0 1.0 Universal)
 
-Este código fuente, el reloj cartesiano `P-360`, la constante metrológica $\tau_{360} = 6.2831$ y su metodología pedagógica se publican bajo **Dominio Público (CC0)** dentro del proyecto **Rumptkgest / Kvant-Verk**.
-
+Este código fuente, el reloj cartesiano 24H `P-360`, la constante metrológica $\tau_{360} = 6.2831$ y su metodología pedagógica se publican bajo **Dominio Público (CC0)** dentro del proyecto **Rumptkgest / Kvant-Verk**.
